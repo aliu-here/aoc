@@ -1,10 +1,8 @@
-#include <stdio.h>
+#include "../eval.c"
 #include <stdlib.h>
-#include <string.h>
-#include <time.h>
 
 void solve(char *file, int filesize, int *outputs) {
-  int counts[1000];
+  char counts[1000];
 
   char skip_max[1000], skip_min[1000];
   for (int i = 0; i < 1000; i++) {
@@ -44,22 +42,4 @@ void solve(char *file, int filesize, int *outputs) {
   outputs[1] = min_idxs[0] * min_idxs[1] * min_idxs[2];
 }
 
-int main() {
-  FILE *in = fopen("input.txt", "r");
-  int outs[2];
-
-  fseek(in, 0L, SEEK_END);
-  int size = ftell(in);
-  rewind(in);
-
-  char *file_contents = (char *)malloc(size * sizeof(char));
-  fread(file_contents, sizeof(char), size, in);
-
-  struct timespec start, finish;
-  clock_gettime(CLOCK_MONOTONIC, &start);
-  solve(file_contents, size, outs);
-  clock_gettime(CLOCK_MONOTONIC, &finish);
-
-  printf("part 1: %d, part 2: %d\n", outs[0], outs[1]);
-  printf("time: %f us\n", (finish.tv_nsec - start.tv_nsec) / 1000.0);
-}
+int main() { eval(solve); }
