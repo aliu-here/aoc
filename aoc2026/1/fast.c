@@ -1,21 +1,24 @@
-#include "../eval.c"
+#include "../eval.h"
+#include <stdint.h>
 #include <stdlib.h>
 
 void solve(char *file, int filesize, int *outputs) {
-  char counts[1000];
+  uint8_t counts[1000];
 
-  char skip_max[1000], skip_min[1000];
+  uint8_t skip_max[1000], skip_min[1000];
   for (int i = 0; i < 1000; i++) {
     counts[i] = 0;
     skip_max[i] = 0;
     skip_min[i] = 0;
   }
-  int start = 0;
+  int curr_num = 0;
   for (int i = 0; i < filesize; i++) {
     if (file[i] == '\n') {
-      file[i] = 0; // what
-      counts[atoi(file + start)]++;
-      start = i + 1;
+      counts[curr_num]++;
+      curr_num = 0;
+    } else {
+      curr_num *= 10;
+      curr_num += (file[i] - '0');
     }
   }
 
