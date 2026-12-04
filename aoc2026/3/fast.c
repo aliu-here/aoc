@@ -7,9 +7,9 @@ typedef struct {
 } point;
 
 typedef struct {
-  void *data;
+  point *data;
   size_t dat_size;
-  int maxsize, current_size;
+  unsigned int maxsize, current_size;
 } vec;
 
 vec create_vec(size_t item_size, unsigned int initial_len) {
@@ -21,22 +21,22 @@ vec create_vec(size_t item_size, unsigned int initial_len) {
   return tmp;
 }
 
-void add_item(vec *vec, void *item) {
-  if (vec->current_size == vec->maxsize) {
+void add_item(vec *vec, point item) {
+  if (vec->current_size == vec->maxsize - 1) {
     vec->maxsize *= 2;
-    void *tmp = malloc(vec->dat_size * vec->maxsize);
+    point *tmp = malloc(vec->dat_size * vec->maxsize);
     memcpy(tmp, vec->data, vec->current_size * vec->dat_size);
     free(vec->data);
     vec->data = tmp;
   }
-  memcpy(vec->data + vec->current_size * vec->dat_size, item, vec->dat_size);
+  vec->data[vec->current_size] = item;
   vec->current_size += 1;
 }
 
-void *access(vec *vec, unsigned int idx) {
+point *access(vec *vec, unsigned int idx) {
   if (idx >= vec->current_size)
-    return 0;
-  return vec->data + idx * vec->dat_size;
+    return NULL;
+  return &(vec->data[idx]);
 }
 
 void solve(char *file, int file_size, int *outputs) {
@@ -56,14 +56,15 @@ void solve(char *file, int file_size, int *outputs) {
         pt.x = i / (width + 1);
         pt.y = i - (pt.x * (width + 1));
       }
-      add_item(&points, &pt);
+      add_item(&points, pt);
     }
   }
 
   int pt1 = 0, pt2 = 0;
-  for (int i = 0; i < points.current_size; i++) {
-    for (int j = i + 1; j < points.current_size; j++) {
-      point *pt_a = access(&points, i), *pt_b = access(&points, j);
+  for (unsigned int i = 0; i < points.current_size; i++) {
+    point *pt_a = access(&points, i);
+    for (unsigned int j = i + 1; j < points.current_size; j++) {
+      point *pt_b = access(&points, j);
       if (pt_b->y <= pt_a->y)
         continue;
 
