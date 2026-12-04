@@ -3,29 +3,26 @@
 char map[256] = {0};
 
 int find_val(char *file, int max_len) {
+  char *test_substr = alloca(max_len);
   for (int possible_length = 1; possible_length <= max_len; possible_length++) {
     char possible = 1;
-    for (int start = 0; start < possible_length; start++) {
-      char seen[6] = {0};
-      char sum = 0;
-      for (int run = start; run < max_len; run += possible_length) {
-        if (file[run] != '?') {
-          if (!seen[map[file[run]]])
-            sum++;
-          if (sum > 1) {
-            possible = 0;
-            break;
-          }
-          seen[map[file[run]]] = 1;
-        }
+    for (int i = 0; i < possible_length; i++) {
+      test_substr[i] = file[i];
+    }
+
+    char could_work = 1;
+    for (int i = possible_length; i < max_len; i++) {
+      if (test_substr[i % possible_length] == '?' && file[i] != '?') {
+        test_substr[i % possible_length] = file[i];
       }
-      if (!possible) {
+      if (test_substr[i % possible_length] != file[i] &&
+          test_substr[i % possible_length] != '?' && file[i] != '?') {
+        could_work = 0;
         break;
       }
     }
-    if (possible) {
+    if (could_work)
       return possible_length;
-    }
   }
   return 0;
 }
