@@ -1,4 +1,4 @@
-#include "../eval.c"
+#include "../eval.h"
 #include <memory.h>
 
 #define WIDTH 30
@@ -32,20 +32,15 @@ void solve(char *file, int file_size, int *outputs) {
   int p1 = 0;
   for (int row = 0; row < height; row++) {
     for (int tree_1 = 0; tree_1 < lens[row]; tree_1++) {
+      const unsigned char y1 = jagged_arr[row * WIDTH + tree_1];
       for (int tree_2 = tree_1 + 1; tree_2 < lens[row]; tree_2++) {
-        if (jagged_arr[row * WIDTH + tree_2] -
-                jagged_arr[row * WIDTH + tree_1] >=
-            height - row) {
+        const unsigned char y2 = jagged_arr[row * WIDTH + tree_2];
+        const unsigned char h_diff = y2 - y1;
+        if (y2 - y1 >= height - row) {
           continue;
         }
-        if (file[(row + jagged_arr[row * WIDTH + tree_2] -
-                  jagged_arr[row * WIDTH + tree_1]) *
-                     (width + 1) +
-                 jagged_arr[row * WIDTH + tree_2]] == '#' &&
-            file[(row + jagged_arr[row * WIDTH + tree_2] -
-                  jagged_arr[row * WIDTH + tree_1]) *
-                     (width + 1) +
-                 jagged_arr[row * WIDTH + tree_1]] == '#') {
+        if (file[(row + h_diff) * (width + 1) + y2] == '#' &&
+            file[(row + h_diff) * (width + 1) + y1] == '#') {
           p1++;
         }
       }
@@ -55,29 +50,22 @@ void solve(char *file, int file_size, int *outputs) {
   int p2 = p1;
   for (int row_1 = 0; row_1 < height; row_1++) {
     for (int tree_1 = 0; tree_1 < lens[row_1]; tree_1++) {
+      const unsigned char y1 = jagged_arr[row_1 * WIDTH + tree_1];
       for (int row_2 = row_1 + 1; row_2 < height; row_2++) {
-        if (row_2 - row_1 > jagged_arr[row_1 * WIDTH + tree_1]) // early fail
+        if (row_2 - row_1 > y1) // early fail
           break;
+        const unsigned char v_diff = row_2 - row_1;
         for (int tree_2 = lens[row_2] - 1; tree_2 >= 0; tree_2--) {
-          if (jagged_arr[row_1 * WIDTH + tree_1] >=
-              jagged_arr[row_2 * WIDTH +
-                         tree_2]) // throw all but down & to right differences
+          const unsigned char y2 = jagged_arr[row_2 * WIDTH + tree_2];
+          const unsigned char h_diff = y2 - y1;
+          if (y1 >= y2) // throw all but down & to right differences
             break;
-          if (jagged_arr[row_2 * WIDTH + tree_2] -
-                  jagged_arr[row_1 * WIDTH + tree_1] >=
+          if (y2 - y1 >=
               height - row_2) // rotated horizontal difference goes off grid
             continue;
 
-          if (file[(row_1 + jagged_arr[row_2 * WIDTH + tree_2] -
-                    jagged_arr[row_1 * WIDTH + tree_1]) *
-                       (width + 1) +
-                   (jagged_arr[row_1 * WIDTH + tree_1] - (row_2 - row_1))] ==
-                  '#' &&
-              file[(row_2 + jagged_arr[row_2 * WIDTH + tree_2] -
-                    jagged_arr[row_1 * WIDTH + tree_1]) *
-                       (width + 1) +
-                   (jagged_arr[row_2 * WIDTH + tree_2] - (row_2 - row_1))] ==
-                  '#')
+          if (file[(row_1 + h_diff) * (width + 1) + (y1 - (v_diff))] == '#' &&
+              file[(row_2 + h_diff) * (width + 1) + (y2 - (v_diff))] == '#')
             p2++;
         }
       }

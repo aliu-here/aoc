@@ -1,4 +1,4 @@
-#include "../eval.c"
+#include "../eval.h"
 
 char map[256] = {0};
 void solve(char *file, int file_size, int *outputs) {

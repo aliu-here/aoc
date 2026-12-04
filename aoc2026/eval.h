@@ -19,5 +19,7 @@ void eval(void solve(char *, int, int *)) {
   clock_gettime(CLOCK_MONOTONIC, &finish);
 
   printf("part 1: %d, part 2: %d\n", outs[0], outs[1]);
-  printf("time: %f us\n", (finish.tv_nsec - start.tv_nsec) / 1000.0);
+  printf("time: %f us\n", ((finish.tv_sec * 1000000000ll + finish.tv_nsec) -
+                           (start.tv_sec * 1000000000ll + start.tv_nsec)) /
+                              1000.0);
 }
