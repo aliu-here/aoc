@@ -1,7 +1,5 @@
 #include "../eval.h"
 
-char map[256] = {0};
-
 int find_val(char *file, int max_len) {
   char *test_substr = alloca(max_len);
   for (int possible_length = 1; possible_length <= max_len; possible_length++) {
@@ -46,12 +44,4 @@ void solve(char *file, int file_size, int *outputs) {
   outputs[1] = pt2;
 }
 
-int main() {
-  map['r'] = 0; // initing this probably shouldn't count towards time
-  map['o'] = 1;
-  map['y'] = 2;
-  map['g'] = 3;
-  map['b'] = 4;
-  map['v'] = 5;
-  eval(solve);
-}
+int main() { eval(solve); }
