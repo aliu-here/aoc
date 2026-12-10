@@ -44,3 +44,19 @@ static inline void eval_d6(void solve(char *, int, int *)) {
                            (start.tv_sec * 1000000000ll + start.tv_nsec)) /
                               1000.0);
 }
+
+static inline void eval_d8(void solve(char *, int, char[2][1024])) {
+  char *file;
+  int size;
+  read(&file, &size);
+  struct timespec start, finish;
+  char outs[2][1024];
+  clock_gettime(CLOCK_MONOTONIC, &start);
+  solve(file, size, outs);
+  clock_gettime(CLOCK_MONOTONIC, &finish);
+
+  printf("part 1: %s, part 2: %s\n", outs[0], outs[1]);
+  printf("time: %f us\n", ((finish.tv_sec * 1000000000ll + finish.tv_nsec) -
+                           (start.tv_sec * 1000000000ll + start.tv_nsec)) /
+                              1000.0);
+}

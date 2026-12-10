@@ -60,9 +60,6 @@ def first_nonzero(x):
 
 
 aug_mat = sorted(aug_mat, key=lambda x: first_nonzero(x))
-print(len(aug_mat))
-
-print(aug_mat[3])
 
 for row in range(len(aug_mat)):
     i = first_nonzero(aug_mat[row])
@@ -106,7 +103,6 @@ for row in range(len(aug_mat) - 1, 0, -1):  # rref
         for x in range(len(aug_mat[row_2])):
             aug_mat[row_2][x] -= aug_mat[row][x] * factor
 
-aug_mat = aug_mat[::-1]
 posns = {}
 solved_rows = 0
 prev_solved_rows = -1
