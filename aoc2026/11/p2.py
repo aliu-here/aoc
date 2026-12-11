@@ -28,7 +28,7 @@ for line in file[::-1]:
     cond_used = False
     cond_gt = False
     cond_literal = 0
-    if split[0][1:].isnumeric():
+    if split[0].isnumeric() or split[0][1:].isnumeric():
         acc_sgn = "-"
         literal = int(split[0])
     else:
@@ -44,7 +44,7 @@ for line in file[::-1]:
     for loc in locs:
         test = (0, 0)
         if acc_sgn == "-":
-            test = (literal - (loc[1]), literal - loc[0])
+            test = (literal - loc[1], literal - loc[0])
         else:
             test = (loc[0] - literal, loc[1] - literal)
         if cond_used:
@@ -52,14 +52,14 @@ for line in file[::-1]:
                 if test[0] > cond_literal:
                     new_locs.add(test)
                 if test[0] <= cond_literal and test[1] > cond_literal:
-                    new_locs.add((cond_literal, test[1]))
+                    new_locs.add((cond_literal + 1, test[1]))
                 if cond_literal >= loc[0]:
                     new_locs.add((loc[0], min(loc[1], cond_literal)))
             else:
                 if test[1] < cond_literal:
                     new_locs.add(test)
                 if test[1] >= cond_literal and test[0] < cond_literal:
-                    new_locs.add((test[0], cond_literal))
+                    new_locs.add((test[0], cond_literal - 1))
                 if cond_literal <= loc[1]:
                     new_locs.add((max(cond_literal, loc[0]), loc[1]))
         else:
